@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Turbo Rush</title>
+<meta name="claude:search" content="Site oficial do jogo de corrida Turbo Rush para Windows e Android. Mostra o trailer, os 25 cenários, carros e motos, os poderes, o modo história, a carreira em mundo aberto e os controles. Visual de cidade neon à noite com faixas laranja e amarelas; landing page de jogo arcade.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jogo de corrida com 248 pistas, 1.360 carros e motos, 26 poderes, modo história e mundo aberto.">
+<meta property="og:title" content="Turbo Rush">
+<meta property="og:description" content="248 pistas, 1.360 carros e motos, modo história e mundo aberto.">
+<meta property="og:image" content="https://ericemillyrodrigues-lab.github.io/turbo-rush/img/capa.jpg">
+<meta name="theme-color" content="#120b33">
+<link rel="icon" href="img/icone.png">
+<style>
+@font-face{font-family:Titulo;src:url(Titulo.ttf);font-display:swap}
+@font-face{font-family:Texto;src:url(Texto.ttf);font-display:swap}
+:root{--noite:#120b33;--roxo:#23145c;--fogo:#f2400f;--sol:#ffc31f;--claro:#fff;--suave:#cfc6f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--noite);color:var(--claro);color-scheme:dark;font:17px/1.55 Texto,Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Titulo,Inter,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.faixa{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.dentro{max-width:1240px;margin:auto}
+.topo{display:grid;gap:14px;margin-bottom:clamp(24px,3.5vw,44px)}
+.topo p{color:var(--suave);font-size:18px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--noite);display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px)}
+nav>a{flex:none}
+nav img{height:44px;width:auto;max-width:none}
+nav div{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav div a{flex:none;padding:10px 12px;min-height:44px;text-decoration:none;font-size:16px}
+nav div a:hover{color:var(--sol)}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border:0;font:19px/1.1 Titulo,Inter,sans-serif;text-decoration:none;color:#1a0b00;background:var(--sol);clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.bt:hover{background:#ffd75e}
+.bt.b{background:#fff}
+.bt.b:hover{background:#e6defc}
+
+.heroi{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;isolation:isolate;overflow:hidden}
+.heroi>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.heroi::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#120b33 2%,#120b33cc 26%,#120b3300 62%)}
+.heroi .dentro{width:100%;padding:0 max(5vw,16px) clamp(36px,5vw,64px);max-width:none;display:grid;gap:22px}
+.heroi h1{font-size:clamp(32px,4.6vw,52px);max-width:19ch}
+.heroi h1 img{width:clamp(230px,34vw,440px);margin-bottom:18px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+
+.xadrez{height:36px;background:repeating-conic-gradient(#fff 0 25%,#0b0720 0 50%) 0 0/36px 36px}
+
+video{width:100%;aspect-ratio:16/9;background:#000}
+
+.fogo{background:var(--fogo)}
+.fogo .topo p{color:#fff}
+.numeros{display:flex;flex-wrap:wrap;gap:8px 44px;margin-bottom:32px}
+.numeros b{display:block;font:clamp(44px,7vw,84px)/1 Titulo,Inter,sans-serif;color:#fff}
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:#fff #a82a06}
+.trilho figure{flex:0 0 min(620px,84%);margin:0;scroll-snap-align:start}
+.trilho img{width:100%;aspect-ratio:16/8.1;object-fit:cover}
+.trilho figcaption{padding-top:10px;font-size:18px}
+.setas{display:flex;gap:10px;margin-top:14px}
+.setas button{width:56px;height:48px;border:0;background:#fff;color:#1a0b00;font:24px/1 Titulo,sans-serif;cursor:pointer}
+.setas button:hover{background:var(--sol)}
+
+.mural{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.mural figure{margin:0;position:relative}
+.mural img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.mural figcaption{position:absolute;left:0;bottom:0;padding:4px 12px 5px 10px;background:var(--noite);font:15px/1.2 Titulo,Inter,sans-serif;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+
+.roxo{background:var(--roxo)}
+.poderes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:0 36px;margin:0;padding:0;list-style:none}
+.poderes li{padding:13px 0;border-top:1px solid #4a3a94;color:var(--suave)}
+.poderes b{display:block;font:20px/1.2 Titulo,Inter,sans-serif;color:var(--sol)}
+
+.compara{position:relative;--x:50%}
+.compara img{width:100%;aspect-ratio:16/9}
+.compara .cima{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.compara i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--sol)}
+.compara i::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--sol)}
+.compara i::before{content:"◂ ▸";position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);color:#1a0b00;font:normal 15px/1 sans-serif;white-space:nowrap}
+.compara input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.compara:focus-within{outline:3px solid var(--sol);outline-offset:3px}
+.compara span{position:absolute;top:12px;padding:5px 12px;background:var(--noite);font-size:15px}
+
+.cenas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cenas figure{margin:0}
+.cenas img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cenas figcaption{padding-top:14px;color:var(--suave)}
+.cenas h3{color:#fff;margin-bottom:6px}
+
+.dupla{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.dupla img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:52% 50%}
+.dupla ul{margin:22px 0 0;padding:0;list-style:none}
+.dupla li{padding:12px 0;border-top:1px solid #3a2a80;color:var(--suave)}
+.dupla li b{color:#fff}
+
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 14px 13px 0;border-top:1px solid #4a3a94;vertical-align:top}
+thead th{border:0;color:var(--sol);font:18px/1.2 Titulo,Inter,sans-serif}
+tbody th{font-weight:600}
+td{color:var(--suave)}
+
+.baixar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.baixar div{background:#120b33;padding:clamp(22px,3vw,36px);display:grid;gap:12px;justify-items:start}
+.baixar h3{font-size:30px}
+.baixar p{color:var(--suave)}
+.breve{min-height:54px;display:inline-flex;align-items:center;font:19px/1.1 Titulo,Inter,sans-serif;color:var(--sol)}
+
+footer{padding:34px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;color:var(--suave);font-size:15px}
+footer img{height:48px;width:auto}
+
+@media(max-width:900px){.mural{grid-template-columns:repeat(3,minmax(0,1fr))}.mural figure:last-child{grid-column:1/-1}.mural figure:last-child img{aspect-ratio:3/1}.dupla{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.mural{grid-template-columns:repeat(2,minmax(0,1fr))}.cenas,.baixar{grid-template-columns:minmax(0,1fr)}.cenas img{aspect-ratio:16/9}nav{gap:10px}nav img{height:36px}table{font-size:15px}.heroi{min-height:78vh}.heroi>img{object-position:46% 40%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <a href="#inicio"><img src="img/logo.png" alt="Turbo Rush, início" width="752" height="345"></a>
+  <div>
+    <a href="#trailer">Trailer</a>
+    <a href="#garagem">Garagem</a>
+    <a href="#pistas">Pistas</a>
+    <a href="#historia">História</a>
+    <a href="#controles">Controles</a>
+    <a href="#baixar">Baixar</a>
+  </div>
+</nav>
+
+<main>
+<header class="heroi" id="inicio">
+  <img src="img/heroi.jpg" alt="Um carro de fórmula lidera a corrida numa cidade neon, com os prédios refletidos na pista molhada" fetchpriority="high">
+  <div class="dentro">
+    <h1><img src="img/logo.png" alt="Turbo Rush" width="752" height="345">Corridas com poderes, em qualquer lugar do mundo e fora dele</h1>
+    <div class="acoes">
+      <a class="bt" href="#trailer">Ver o trailer</a>
+      <a class="bt b" href="#baixar">Baixar o jogo</a>
+    </div>
+  </div>
+</header>
+<div class="xadrez" aria-hidden="true"></div>
+
+<section class="faixa" id="trailer">
+  <div class="dentro">
+    <div class="topo">
+      <h2>Veja o jogo em movimento</h2>
+      <p>Todas as cenas foram gravadas dentro do jogo.</p>
+    </div>
+    <video controls preload="none" playsinline poster="img/vulcao.jpg" src="trailer.mp4">Seu navegador não abre vídeos.</video>
+  </div>
+</section>
+
+<section class="faixa fogo" id="garagem">
+  <div class="dentro">
+    <div class="topo">
+      <h2>Escolha a sua máquina</h2>
+      <p>Comece com o Falcão e junte dinheiro do jogo até o Big Bang Zero, de $ 2,5 bilhões. Tem fórmula, picape, furgão, buggy, hot rod, limusine, chopper e scooter.</p>
+    </div>
+    <div class="numeros">
+      <div><b>843</b>carros</div>
+      <div><b>517</b>motos</div>
+      <div><b>12</b>cores extras para pintar</div>
+    </div>
+    <div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Fotos dos veículos"></div>
+    <div class="setas"><button id="ant" type="button" aria-label="Veículo anterior">‹</button><button id="prox" type="button" aria-label="Próximo veículo">›</button></div>
+  </div>
+</section>
+
+<section id="pistas">
+  <div class="faixa" style="padding-bottom:0"><div class="dentro">
+    <div class="topo">
+      <h2>248 pistas em 25 cenários</h2>
+      <p>Corra entre cerejeiras, pirâmides e castelos, numa terra de doces, na Lua ou em Marte. De dia, à noite, com sol ou com chuva.</p>
+    </div>
+  </div></div>
+  <div class="mural" id="mural"></div>
+</section>
+
+<section class="faixa roxo" id="poderes">
+  <div class="dentro">
+    <div class="topo">
+      <h2>26 poderes para virar a corrida</h2>
+      <p>Cada poder vem com um tipo de veículo. Alguns você dispara na hora certa, outros ficam sempre ligados.</p>
+    </div>
+    <ul class="poderes" id="lista"></ul>
+  </div>
+</section>
+
+<section class="faixa" id="graficos">
+  <div class="dentro">
+    <div class="topo">
+      <h2>Ligue o ray tracing e veja a cidade na pista</h2>
+      <p>Prédios, carros e luzes aparecem refletidos no asfalto molhado e na pintura. É opcional e funciona sem placa de vídeo especial, mas pede um computador mais forte.</p>
+    </div>
+    <div class="compara" id="compara">
+      <img src="img/rt_com.jpg" alt="Carro azul à noite, com os prédios refletidos no chão molhado" loading="lazy">
+      <img class="cima" src="img/rt_sem.jpg" alt="A mesma cena sem ray tracing, sem os reflexos" loading="lazy">
+      <span style="left:12px">Ligado</span><span style="right:12px">Desligado</span>
+      <i aria-hidden="true"></i>
+      <input id="corte" type="range" min="0" max="100" value="50" aria-label="Comparar com e sem ray tracing">
+    </div>
+  </div>
+</section>
+
+<section class="faixa roxo" id="historia">
+  <div class="dentro">
+    <div class="topo">
+      <h2>Uma história em 10 capítulos</h2>
+      <p>Acompanhe o Davi desde menino até a Grande Corrida, com cenas em 3D entre uma prova e outra.</p>
+    </div>
+    <div class="cenas">
+      <figure><img src="img/davi.jpg" alt="Davi criança na sala de casa" loading="lazy"><figcaption><h3>O menino</h3>“Vovô, um dia eu vou ser o melhor piloto do mundo!”</figcaption></figure>
+      <figure><img src="img/avo.jpg" alt="O avô de Davi, de barba branca e óculos" loading="lazy"><figcaption><h3>O avô</h3>“Quem sonha com vontade e treina todo dia chega lá.”</figcaption></figure>
+      <figure><img src="img/capuz.jpg" alt="Uma pessoa de capuz com olhos vermelhos no escuro" loading="lazy"><figcaption><h3>Alguém está observando</h3>Quem é a pessoa por trás do capuz? Você descobre correndo.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="carreira">
+  <div class="dentro dupla">
+    <img src="img/pe.jpg" alt="O piloto anda a pé pela cidade, com o carro parado atrás" loading="lazy">
+    <div>
+      <h2>Dirija livre pelo Vale do Sol</h2>
+      <ul>
+        <li><b>Carreira em mundo aberto.</b> Floresta, centro, praia, deserto e serra, com trânsito e gente na rua.</li>
+        <li><b>Saia do carro.</b> Ande a pé pela cidade e volte quando quiser.</li>
+        <li><b>Cinco campeões.</b> Vença todos para entrar na Grande Corrida.</li>
+        <li><b>Online.</b> Crie uma sala, passe o código e corra com até 8 pessoas.</li>
+        <li><b>73 conquistas.</b> De bronze a platina, todas com prêmio.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faixa roxo" id="controles">
+  <div class="dentro">
+    <div class="topo"><h2>Controles</h2><p>No celular, os botões aparecem na tela.</p></div>
+    <table>
+      <thead><tr><th>Ação</th><th>Teclado</th><th>Controle</th></tr></thead>
+      <tbody>
+        <tr><th>Acelerar e frear</th><td>W e S, ou setas</td><td>RT e LT</td></tr>
+        <tr><th>Virar</th><td>A e D, ou setas</td><td>Analógico</td></tr>
+        <tr><th>Usar o poder</th><td>Shift ou espaço</td><td>RB</td></tr>
+        <tr><th>Trocar a câmera</th><td>C</td><td>Y</td></tr>
+        <tr><th>Voltar à pista</th><td>T</td><td>X</td></tr>
+        <tr><th>Pausar</th><td>Esc</td><td>Start</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="xadrez" aria-hidden="true"></div>
+<section class="faixa fogo" id="baixar">
+  <div class="dentro">
+    <div class="topo"><h2>Baixe o Turbo Rush</h2><p>Em português e inglês.</p></div>
+    <div class="baixar">
+      <div><h3>Windows</h3><p>Para computador de 64 bits. Joga no teclado ou no controle.</p><span id="bt-windows"></span></div>
+      <div><h3>Android</h3><p>Android 8 ou mais novo, com processador de 64 bits. Joga com botões na tela.</p><span id="bt-android"></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.png" alt="" width="752" height="345" loading="lazy">
+  <span>© 2026 Turbo Rush. As marcas nas placas das pistas são inventadas.</span>
+</footer>
+
+<script>
+// Endereços de baixar o jogo. Vazio mostra "Em breve".
+const LINKS = { windows: 'https://github.com/ericemillyrodrigues-lab/turbo-rush/releases/latest/download/TurboRush_Windows.zip', android: 'https://github.com/ericemillyrodrigues-lab/turbo-rush/releases/latest/download/TurboRush.apk' };
+{
+  const $ = id => document.getElementById(id);
+  const veiculos = [
+    ['carro', 'Big Bang Zero, o mais caro do jogo'], ['moto', 'Chopper no cânion'], ['formula', 'Fórmula na cidade'],
+    ['verde', 'Esportivo verde e amarelo'], ['roxo', 'Esportivo com rodas neon'], ['canyon', 'Turbo ligado no cânion'], ['jato', 'Poder Jato na cidade neon']];
+  $('trilho').innerHTML = veiculos.map(([f, t]) => `<figure><img src="img/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+  const anda = d => { const t = $('trilho'); t.scrollBy({ left: d * (t.firstElementChild.offsetWidth + 14), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  $('ant').onclick = () => anda(-1);
+  $('prox').onclick = () => anda(1);
+  $('trilho').onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); anda(d); } };
+
+  const cenarios = 'Floresta,Deserto,Fazenda,Praia,Outono,Porto,Cidade,Neve,Savana,Cânion,Selva,Japão,Medieval,Parque,Geleira,Egito,Madrugada,Assombrado,Vulcão,Cogumelos,Doces,Cristais,Marte,Lua,Neon'.split(',');
+  $('mural').innerHTML = cenarios.map((n, i) => `<figure><img src="img/c${i}.jpg" alt="Pista no cenário ${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
+
+  const poderes = `Turbo:empurrão de velocidade|Voo:passa por cima dos rivais|Míssil:para o rival à frente|Escudo:bloqueia mísseis|Fantasma:atravessa os rivais|Tempo:deixa os rivais lentos|Ímã:puxa moedas, que valem o dobro|Pulso:para quem está perto|Salto:pula por cima dos rivais|Teleporte:reaparece 45 metros à frente|Óleo:quem passa na poça roda|Gelo:congela o rival à frente|Dreno:rouba velocidade do rival|Aríete:joga os rivais para longe|Todo-terreno:corre bem fora da pista|Caça-moedas:cada moeda vira turbo|Troca:troca de lugar com o rival|Terremoto:o chão treme para quem está perto|Apagão:rivais ficam sem poder|Jato:vira foguete por 2 segundos|Vendaval:sopra os rivais da frente|Mina:explode quem vier atrás|Supervácuo:voa atrás dos outros|Fênix:ataque recebido vira turbo|Virada:quem está atrás corre mais|Fama:patrocínio 50% maior`;
+  $('lista').innerHTML = poderes.split('|').map(p => { const [n, d] = p.split(':'); return `<li><b>${n}</b>${d}</li>`; }).join('');
+
+  $('corte').oninput = e => $('compara').style.setProperty('--x', e.target.value + '%');
+
+  for (const [id, url] of Object.entries(LINKS)) {
+    const b = document.createElement(url ? 'a' : 'span');
+    b.className = url ? 'bt' : 'breve';
+    b.textContent = url ? 'Baixar' : 'Em breve';
+    if (url) b.href = url;
+    $('bt-' + id).replaceWith(b);
+  }
+}
+</script>
+</body>
+</html>
